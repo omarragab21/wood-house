@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 350" width="100%" height="100%" fill="none">
+  <style>
+    .brand-serif { font-family: 'Cormorant Garamond', 'Playfair Display', serif; font-weight: 700; text-transform: uppercase; fill: #ffffff; letter-spacing: 4px; }
+    .brand-sub { font-family: 'Outfit', 'Inter', sans-serif; font-weight: 400; text-transform: uppercase; fill: #ffffff; letter-spacing: 6px; }
+    .sparkle { fill: #8e8e93; }
+  </style>
+  <g transform="translate(25, 30)">
+    <!-- Custom JOINT lettering with wood joint -->
+    <!-- Letter J -->
+    <path d="M 10 10 L 35 10 L 35 70 C 35 85, 25 90, 10 90 C 0 90, -10 85, -10 75 L 10 75 C 10 78, 15 79, 17 79 C 21 79, 22 77, 22 70 L 22 10 Z" fill="#ffffff" />
+    
+    <!-- Letter O with wood joint tenon -->
+    <!-- Circle part -->
+    <path d="M 85 50 C 85 28, 103 10, 125 10 C 147 10, 165 28, 165 50 C 165 72, 147 90, 125 90 C 103 90, 85 72, 85 50 Z M 99 50 C 99 64, 111 76, 125 76 C 139 76, 151 64, 151 50 C 151 36, 139 24, 125 24 C 111 24, 99 36, 99 50 Z" fill="#ffffff" />
+    
+    <!-- Joint Connection (Mortise and Tenon) -->
+    <!-- Tenon sticking out from O's right side -->
+    <path d="M 158 40 L 178 40 C 182 40, 182 36, 185 36 L 190 36 L 190 64 L 185 64 C 182 64, 182 60, 178 60 L 158 60 Z" fill="#ffffff" />
+    
+    <!-- Vertical Mortise block (representing Letter I or lock) -->
+    <path d="M 196 5 L 208 5 L 208 95 L 196 95 Z M 196 30 L 192 30 L 192 70 L 196 70 Z" fill="#ffffff" />
+    
+    <!-- Letter N -->
+    <path d="M 225 10 L 239 10 L 269 65 L 269 10 L 283 10 L 283 90 L 269 90 L 239 35 L 239 90 L 225 90 Z" fill="#ffffff" />
+    
+    <!-- Letter T -->
+    <path d="M 300 10 L 360 10 L 360 24 L 337 24 L 337 90 L 323 90 L 323 24 L 300 24 Z" fill="#ffffff" />
+    
+    <!-- WOOD (Serif) -->
+    <text x="45" y="165" class="brand-serif" font-size="52">WOOD</text>
+    
+    <!-- HOUSE (Serif) -->
+    <text x="45" y="230" class="brand-serif" font-size="52">HOUSE</text>
+    
+    <!-- Furniture — -->
+    <text x="63" y="275" class="brand-sub" font-size="18">Furniture</text>
+    <line x1="215" y1="269" x2="285" y2="269" stroke="#ffffff" stroke-width="2" />
+    
+    <!-- Sparkle in bottom right -->
+    <path d="M 330 285 Q 330 295, 340 295 Q 330 295, 330 305 Q 330 295, 320 295 Q 330 295, 330 285 Z" class="sparkle" />
+  </g>
+</svg>

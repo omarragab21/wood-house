@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Furniture | Joint Wood House Furniture</title>
+  <meta name="description" content="Browse our luxury collections of sofas, beds, tables, chairs, wardrobes, tv units, dining tables and office desks.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Specific Page Styles */
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-md);
+    }
+    
+    .filter-widget {
+      margin-bottom: var(--spacing-md);
+      border-bottom: 1px solid var(--color-border-light);
+      padding-bottom: var(--spacing-sm);
+    }
+    
+    .filter-widget-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      color: var(--color-black);
+    }
+    
+    .filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .filter-list-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--color-charcoal);
+    }
+    
+    .filter-list-item input[type="checkbox"],
+    .filter-list-item input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--color-border-light);
+      accent-color: var(--color-wood);
+      cursor: pointer;
+    }
+    
+    .shop-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--spacing-sm) 0;
+      border-bottom: 1px solid var(--color-border-light);
+      margin-bottom: var(--spacing-md);
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+    }
+
+    .shop-toolbar-filter-btn {
+      display: none; /* Desktop hides it, Mobile responsive.css shows it */
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 10px 16px;
+      border: 1px solid var(--color-black);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Slider styling styling */
+    .range-slider-wrapper {
+      padding: 10px 0;
+    }
+
+    .range-slider {
+      width: 100%;
+      height: 4px;
+      background: var(--color-border-light);
+      border-radius: 2px;
+      outline: none;
+      accent-color: var(--color-wood);
+      -webkit-appearance: none;
+    }
+  </style>
+</head>
+<body style="padding-top: var(--header-height);">
+
+  <!-- Site Header (Shop uses light-bg class statically) -->
+  <header class="site-header light-bg">
+    <div class="container">
+      <a href="index.html" class="site-logo">
+        <img src="assets/images/joint-wood-house-logo.jpg" alt="Wood House Furniture Logo">
+      </a>
+      
+      <!-- Main Navigation -->
+      <nav class="main-navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="active"><a href="shop.html">Shop</a></li>
+          <li><a href="shop.html?category=Sofas">Categories</a></li>
+          <li><a href="shop.html?filter=new">New Arrivals</a></li>
+          <li><a href="shop.html?filter=featured">Best Sellers</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header actions -->
+      <div class="header-actions">
+        <a href="#" class="header-action-btn search-toggle-btn" title="Search">
+          <i class="fas fa-search" style="color: #121212;"></i>
+        </a>
+        <a href="wishlist.html" class="header-action-btn" title="Wishlist">
+          <i class="far fa-heart" style="color: #121212;"></i>
+          <span class="badge-count wishlist-count" style="display: none;">0</span>
+        </a>
+        <a href="cart.html" class="header-action-btn" title="Shopping Cart">
+          <i class="fas fa-shopping-bag" style="color: #121212;"></i>
+          <span class="badge-count cart-count" style="display: none;">0</span>
+        </a>
+        <button class="mobile-nav-toggle header-action-btn" style="color: #121212;">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shop Section -->
+  <main class="shop-page-wrapper section-padding" style="padding-top: var(--spacing-md);">
+    <div class="container">
+      
+      <!-- Breadcrumb -->
+      <nav class="breadcrumbs">
+        <a href="index.html">Home</a><span>/</span>Shop Furniture
+      </nav>
+
+      <!-- Page Title -->
+      <div style="margin-bottom: var(--spacing-md);">
+        <h1 style="font-size: 2.8rem; letter-spacing: 0.5px;">Shop Premium Furniture</h1>
+        <p style="color: var(--color-gray); font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; margin-top: 4px;">Timeless architectural proportions for sophisticated spaces.</p>
+      </div>
+
+      <!-- Shop Toolbar -->
+      <div class="shop-toolbar">
+        <button class="shop-toolbar-filter-btn"><i class="fas fa-sliders-h"></i> Filters</button>
+        
+        <div style="font-size: 0.9rem; color: var(--color-charcoal);">
+          Showing <span class="product-count-val" style="font-weight: 600;">16</span> products
+        </div>
+
+        <div style="display: flex; gap: var(--spacing-sm); align-items: center;">
+          <label for="sortBySelect" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Sort By:</label>
+          <select id="sortBySelect" class="form-control" style="width: 200px; padding: 8px 12px; border-radius: var(--radius-sm);">
+            <option value="newest">Newest Arrivals</option>
+            <option value="best-selling">Best Selling</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Shop Content split -->
+      <div class="shop-layout">
+        
+        <!-- Desktop Sidebar filters -->
+        <aside class="shop-sidebar">
+          <form class="filter-form" onsubmit="event.preventDefault();">
+            
+            <!-- Category Filter -->
+            <div class="filter-widget">
+              <h4 class="filter-widget-title">Categories</h4>
+              <div class="filter-list">
+                <label class="filter-list-item"><input type="checkbox" class="filter-category-checkbox" value="Sofas"> Sofas</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-category-checkbox" value="Beds"> Beds</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-category-checkbox" value="Tables"> Tables</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-category-checkbox" value="Chairs"> Chairs</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-category-checkbox" value="Wardrobes"> Wardrobes</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-category-checkbox" value="TV Units"> TV Units</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-category-checkbox" value="Dining"> Dining</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-category-checkbox" value="Office"> Office</label>
+              </div>
+            </div>
+
+            <!-- Price Filter -->
+            <div class="filter-widget">
+              <h4 class="filter-widget-title">Price Range</h4>
+              <div class="range-slider-wrapper">
+                <input type="range" class="range-slider" id="priceRangeSlider" min="0" max="5000" step="100" value="5000">
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--color-gray); margin-top: 8px;">
+                  <span>Min: $0</span>
+                  <span class="price-range-val" style="font-weight: 600; color: var(--color-black);">$0 - $5000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Room Filter -->
+            <div class="filter-widget">
+              <h4 class="filter-widget-title">Room Type</h4>
+              <div class="filter-list">
+                <label class="filter-list-item"><input type="checkbox" class="filter-room-checkbox" value="Living Room"> Living Room</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-room-checkbox" value="Bedroom"> Bedroom</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-room-checkbox" value="Dining Room"> Dining Room</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-room-checkbox" value="Office"> Office</label>
+              </div>
+            </div>
+
+            <!-- Material Filter -->
+            <div class="filter-widget">
+              <h4 class="filter-widget-title">Material</h4>
+              <div class="filter-list">
+                <label class="filter-list-item"><input type="checkbox" class="filter-material-checkbox" value="Walnut"> Walnut Wood</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-material-checkbox" value="Oak Wood"> Oak Wood</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-material-checkbox" value="Beech Wood"> Beech Wood</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-material-checkbox" value="MDF"> MDF Panels</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-material-checkbox" value="Fabric"> Boucle / Fabric</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-material-checkbox" value="Leather"> Saddle Leather</label>
+              </div>
+            </div>
+
+            <!-- Color Filter -->
+            <div class="filter-widget">
+              <h4 class="filter-widget-title">Color</h4>
+              <div class="filter-list">
+                <label class="filter-list-item"><input type="checkbox" class="filter-color-checkbox" value="Black"> Black</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-color-checkbox" value="Natural Wood"> Natural Wood</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-color-checkbox" value="Brown"> Walnut Brown</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-color-checkbox" value="Beige"> Beige</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-color-checkbox" value="Gray"> Gray</label>
+              </div>
+            </div>
+
+            <!-- Size Filter -->
+            <div class="filter-widget">
+              <h4 class="filter-widget-title">Size</h4>
+              <div class="filter-list">
+                <label class="filter-list-item"><input type="checkbox" class="filter-size-checkbox" value="Small"> Small</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-size-checkbox" value="Medium"> Medium</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-size-checkbox" value="Large"> Large</label>
+              </div>
+            </div>
+
+            <!-- Availability -->
+            <div class="filter-widget">
+              <h4 class="filter-widget-title">Availability</h4>
+              <div class="filter-list">
+                <label class="filter-list-item"><input type="checkbox" class="filter-availability-checkbox" value="In Stock"> In Stock</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-availability-checkbox" value="Pre-order"> Pre-order</label>
+              </div>
+            </div>
+
+            <!-- Delivery -->
+            <div class="filter-widget">
+              <h4 class="filter-widget-title">Delivery Option</h4>
+              <div class="filter-list">
+                <label class="filter-list-item"><input type="checkbox" class="filter-delivery-checkbox" value="fast"> 24h Fast Delivery</label>
+                <label class="filter-list-item"><input type="checkbox" class="filter-delivery-checkbox" value="free"> Free Shipping</label>
+              </div>
+            </div>
+
+            <!-- Rating -->
+            <div class="filter-widget">
+              <h4 class="filter-widget-title">Minimum Rating</h4>
+              <div class="filter-list">
+                <label class="filter-list-item"><input type="radio" name="rating_filter" class="filter-rating-radio" value="0" checked> All Ratings</label>
+                <label class="filter-list-item"><input type="radio" name="rating_filter" class="filter-rating-radio" value="4.5"> 4.5 Stars &amp; Above</label>
+                <label class="filter-list-item"><input type="radio" name="rating_filter" class="filter-rating-radio" value="4.7"> 4.7 Stars &amp; Above</label>
+              </div>
+            </div>
+
+            <!-- Discount only -->
+            <div class="filter-widget" style="border: none;">
+              <div class="filter-list">
+                <label class="filter-list-item"><input type="checkbox" class="filter-discount-checkbox"> Special Discount Only</label>
+              </div>
+            </div>
+
+            <button class="btn btn-secondary reset-filters-btn" style="width: 100%; margin-top: 12px;">Reset Filters</button>
+          </form>
+        </aside>
+
+        <!-- Product List grid -->
+        <div class="product-loop">
+          <div class="product-grid">
+            <!-- Dynamic products cards go here -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Filter Drawer overlay -->
+  <div class="drawer drawer-left" id="filterDrawer">
+    <div class="drawer-header">
+      <h3 style="font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 2px;">Filters</h3>
+      <button class="dialog-close-btn filter-close-btn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body">
+      <!-- We can clone or inject the filters form here, or target the selectors globally in filters.js -->
+      <!-- Since selectors are identical classnames, filters.js will pick up changes on both drawer and sidebar automatically! -->
+      <div class="filter-drawer-placeholder"></div>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn btn-primary apply-drawer-filters-btn" style="width: 100%;">Apply Filters</button>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-about">
+          <img src="assets/images/joint-wood-house-logo.jpg" alt="Wood House Furniture Logo" class="footer-logo">
+          <p>Joint Wood House builds luxury wooden furniture for contemporary interiors. Designed for longevity and refined taste.</p>
+          <p><i class="fas fa-map-marker-alt" style="margin-right: 8px; color: var(--color-wood);"></i> 102 Showroom Ave, Design District</p>
+          <p><i class="fas fa-phone-alt" style="margin-right: 8px; color: var(--color-wood);"></i> +1 (800) WOOD-HOUSE</p>
+        </div>
+        <div>
+          <h4>Shop Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">Browse Shop</a></li>
+            <li><a href="shop.html?filter=new">New Arrivals</a></li>
+            <li><a href="shop.html?filter=featured">Best Sellers</a></li>
+            <li><a href="wishlist.html">My Wishlist</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support &amp; Policies</h4>
+          <ul class="footer-links">
+            <li><a href="orders.html">Track Order</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="index.html#categories">Showroom Locations</a></li>
+            <li><a href="#" onclick="event.preventDefault(); Toast.show('Wood warrants are valid for 5 to 10 years depending on models.', 'info');">Warranty Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Working Hours</h4>
+          <p style="opacity: 0.7; font-size: 0.85rem; margin-bottom: var(--spacing-sm);">Monday - Friday: 10:00 AM - 8:00 PM<br>Saturday - Sunday: 11:00 AM - 6:00 PM</p>
+          <div class="footer-socials" style="margin-top: 12px;">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Joint Wood House Furniture. All rights reserved.</div>
+        <div style="display: flex; gap: var(--spacing-sm);">
+          <a href="#" onclick="event.preventDefault(); Toast.show('Language option English is active.', 'info');">English</a>
+          <span>|</span>
+          <a href="#" onclick="event.preventDefault(); Toast.show('Arabic version layout pre-configured.', 'info');">العربية (RTL)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript modules -->
+  <script src="assets/js/data.js?v=cartfix2"></script>
+  <script src="assets/js/app.js?v=cartfix2"></script>
+  <script src="assets/js/products.js?v=cartfix2"></script>
+  <script src="assets/js/filters.js?v=cartfix2"></script>
+  
+  <!-- Shop page initialization script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Move filter form HTML inside mobile drawer if screen width is mobile
+      const form = document.querySelector('.shop-sidebar form');
+      const drawerBody = document.querySelector('#filterDrawer .drawer-body');
+      
+      // We render the form in mobile drawer by duplicating the inner HTML
+      if (form && drawerBody) {
+        drawerBody.innerHTML = form.outerHTML;
+        // Strip the reset button from the drawer form to avoid duplicate IDs, we manage it globally
+        const extraReset = drawerBody.querySelector('.reset-filters-btn');
+        if (extraReset) extraReset.style.display = 'none';
+      }
+
+      // 2. Parse URL parameters for categories and search triggers
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('category');
+      const searchParam = params.get('search');
+      const filterParam = params.get('filter');
+
+      if (catParam) {
+        activeFilters.category = [catParam];
+        document.querySelectorAll(`.filter-category-checkbox[value="${catParam}"]`).forEach(cb => cb.checked = true);
+      }
+
+      if (searchParam) {
+        activeFilters.search = searchParam;
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) searchInput.value = searchParam;
+      }
+
+      if (filterParam === 'new') {
+        activeFilters.sortBy = 'newest';
+        const sortSelect = document.getElementById('sortBySelect');
+        if (sortSelect) sortSelect.value = 'newest';
+      } else if (filterParam === 'featured') {
+        activeFilters.sortBy = 'best-selling';
+        const sortSelect = document.getElementById('sortBySelect');
+        if (sortSelect) sortSelect.value = 'best-selling';
+      }
+
+      // 3. Initialize controls & execute initial rendering
+      initFiltersUI();
+      applyActiveFilters();
+    });
+  </script>
+</body>
+</html>

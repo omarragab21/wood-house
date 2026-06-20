@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joint Wood House Furniture | Premium Modern Showroom</title>
+  <meta name="description" content="Design your home with premium wood furniture. Luxury, minimal, custom-crafted wood furniture for timeless modern interiors.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  
+  <!-- FontAwesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="site-logo">
+        <img src="assets/images/joint-wood-house-logo.jpg" alt="Wood House Furniture Logo">
+      </a>
+      
+      <!-- Main Navigation -->
+      <nav class="main-navigation">
+        <ul>
+          <li class="active"><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="shop.html?category=Sofas">Categories</a></li>
+          <li><a href="shop.html?filter=new">New Arrivals</a></li>
+          <li><a href="shop.html?filter=featured">Best Sellers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header actions (Search, Wishlist, Cart) -->
+      <div class="header-actions">
+        <a href="#" class="header-action-btn search-toggle-btn" title="Search">
+          <i class="fas fa-search" style="color: #ffffff;"></i>
+        </a>
+        <a href="wishlist.html" class="header-action-btn" title="Wishlist">
+          <i class="far fa-heart" style="color: #ffffff;"></i>
+          <span class="badge-count wishlist-count" style="display: none;">0</span>
+        </a>
+        <a href="cart.html" class="header-action-btn" title="Shopping Cart">
+          <i class="fas fa-shopping-bag" style="color: #ffffff;"></i>
+          <span class="badge-count cart-count" style="display: none;">0</span>
+        </a>
+        <button class="mobile-nav-toggle header-action-btn" style="color: #ffffff;">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" style="position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: var(--color-black);">
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+      <img src="assets/images/hero_living_room.png" alt="Luxury Living Room Showroom" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.55;">
+      <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(12,12,14,0.7) 0%, rgba(12,12,14,0.4) 50%, rgba(12,12,14,0.85) 100%);"></div>
+    </div>
+    
+    <div class="container reveal" style="position: relative; z-index: 2; text-align: center; color: var(--color-white); max-width: 850px; padding: 0 var(--spacing-sm); margin-top: 60px;">
+      <img src="assets/images/joint-wood-house-logo.jpg" alt="Joint Wood House Furniture Logo" class="hero-brand-logo">
+      <span style="font-family: var(--font-sans); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 6px; color: var(--color-wood); font-weight: 600; margin-bottom: var(--spacing-xs); display: block;">Craftsmanship &amp; Design</span>
+      <h1 style="font-size: clamp(2.5rem, 6vw, 4.2rem); line-height: 1.1; margin-bottom: var(--spacing-sm);">Design Your Home With Premium Wood Furniture</h1>
+      <p style="font-size: clamp(1rem, 2vw, 1.25rem); font-family: var(--font-serif); opacity: 0.9; margin-bottom: var(--spacing-md); font-style: italic; font-weight: 300; letter-spacing: 0.5px;">Luxury furniture crafted for timeless, high-end interiors.</p>
+      
+      <div style="display: flex; gap: var(--spacing-sm); justify-content: center; flex-wrap: wrap;">
+        <a href="shop.html" class="btn btn-wood">Shop Collection</a>
+        <a href="shop.html?focus=categories" class="btn btn-outline-white">Explore Categories</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Strip Section -->
+  <section class="category-strip-section section-padding" style="background-color: var(--color-white); border-bottom: 1px solid var(--color-border-light);" id="categories">
+    <div class="container">
+      <h2 class="section-title reveal"><span>Curated Collections</span>Browse By Category</h2>
+      <div class="category-strip" style="display: flex; justify-content: space-between; overflow-x: auto; gap: var(--spacing-md); padding-bottom: var(--spacing-xs); scrollbar-width: none;">
+        <a href="shop.html?category=Sofas" class="category-strip-item reveal" style="text-align: center; min-width: 100px; flex: 1;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background-color: var(--color-light-gray); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 1.5rem; transition: var(--transition-smooth);"><i class="fas fa-couch"></i></div>
+          <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block;">Sofas</span>
+        </a>
+        <a href="shop.html?category=Beds" class="category-strip-item reveal" style="text-align: center; min-width: 100px; flex: 1;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background-color: var(--color-light-gray); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 1.5rem; transition: var(--transition-smooth);"><i class="fas fa-bed"></i></div>
+          <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block;">Beds</span>
+        </a>
+        <a href="shop.html?category=Tables" class="category-strip-item reveal" style="text-align: center; min-width: 100px; flex: 1;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background-color: var(--color-light-gray); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 1.5rem; transition: var(--transition-smooth);"><i class="fas fa-table"></i></div>
+          <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block;">Tables</span>
+        </a>
+        <a href="shop.html?category=Chairs" class="category-strip-item reveal" style="text-align: center; min-width: 100px; flex: 1;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background-color: var(--color-light-gray); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 1.5rem; transition: var(--transition-smooth);"><i class="fas fa-chair"></i></div>
+          <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block;">Chairs</span>
+        </a>
+        <a href="shop.html?category=Wardrobes" class="category-strip-item reveal" style="text-align: center; min-width: 100px; flex: 1;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background-color: var(--color-light-gray); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 1.5rem; transition: var(--transition-smooth);"><i class="fas fa-door-closed"></i></div>
+          <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block;">Wardrobes</span>
+        </a>
+        <a href="shop.html?category=TV Units" class="category-strip-item reveal" style="text-align: center; min-width: 100px; flex: 1;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background-color: var(--color-light-gray); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 1.5rem; transition: var(--transition-smooth);"><i class="fas fa-tv"></i></div>
+          <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block;">TV Units</span>
+        </a>
+        <a href="shop.html?category=Dining" class="category-strip-item reveal" style="text-align: center; min-width: 100px; flex: 1;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background-color: var(--color-light-gray); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 1.5rem; transition: var(--transition-smooth);"><i class="fas fa-utensils"></i></div>
+          <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block;">Dining</span>
+        </a>
+        <a href="shop.html?category=Office" class="category-strip-item reveal" style="text-align: center; min-width: 100px; flex: 1;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background-color: var(--color-light-gray); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 1.5rem; transition: var(--transition-smooth);"><i class="fas fa-briefcase"></i></div>
+          <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block;">Office</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section class="featured-products section-padding" style="background-color: var(--color-light-gray);">
+    <div class="container">
+      <h2 class="section-title reveal"><span>Selected Masterpieces</span>Featured Collections</h2>
+      <div class="product-grid" id="featuredGrid">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Promotional Banner -->
+  <section class="promo-banner-section" style="background-color: var(--color-black); color: var(--color-white); overflow: hidden;">
+    <div class="promo-banner-grid" style="align-items: center;">
+      
+      <!-- Text details -->
+      <div class="reveal" style="padding: var(--spacing-lg) var(--spacing-md); max-width: 650px; margin: 0 auto;">
+        <span style="font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 4px; color: var(--color-wood); font-weight: 600; display: block; margin-bottom: 8px;">Limited Edition Release</span>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: var(--spacing-sm); line-height: 1.1;">The Walnut Lounge Chair &amp; Ottoman</h2>
+        <p style="font-family: var(--font-serif); font-style: italic; opacity: 0.8; margin-bottom: var(--spacing-md); line-height: 1.6; font-size: 1.1rem;">"A visual dialogue between geometry and comfort, crafted from premium black saddle leather and natural American walnut wood frames."</p>
+        
+        <div style="display: flex; gap: 16px; align-items: center; margin-bottom: var(--spacing-md); flex-wrap: wrap;">
+          <div style="font-size: 1.8rem; font-weight: 700; color: var(--color-wood)">$850 <span style="font-size: 1.1rem; text-decoration: line-through; color: var(--color-gray); font-weight: 400; margin-left: 8px;">$1050</span></div>
+          <span class="badge badge-discount" style="padding: 6px 12px; font-size: 0.7rem;">Save $200</span>
+        </div>
+        
+        <div style="display: flex; gap: var(--spacing-sm);">
+          <button class="btn btn-wood add-to-cart-btn" data-id="1">Add To Cart</button>
+          <a href="product.html?slug=walnut-lounge-chair" class="btn btn-outline-white">View Details</a>
+        </div>
+      </div>
+      
+      <!-- Image side -->
+      <div class="reveal" style="height: 100%; background-color: #1a1a1c; display: flex; align-items: center; justify-content: center; position: relative;">
+        <img src="assets/images/product_walnut_chair.png" alt="Walnut Lounge Chair Detail" style="width: 100%; height: 100%; object-fit: cover; max-height: 600px;" onerror="this.src='assets/images/product_walnut_chair.png'">
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals Section -->
+  <section class="new-arrivals section-padding" style="background-color: var(--color-white);">
+    <div class="container">
+      <h2 class="section-title reveal"><span>Fresh From Showroom</span>New Arrivals</h2>
+      <div class="product-grid" id="newArrivalsGrid">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Sellers Section -->
+  <section class="best-sellers section-padding" style="background-color: var(--color-light-gray); border-top: 1px solid var(--color-border-light); border-bottom: 1px solid var(--color-border-light);">
+    <div class="container">
+      <h2 class="section-title reveal"><span>Showroom Favorites</span>Best Sellers</h2>
+      <div class="product-grid" id="bestSellersGrid">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="why-choose-us section-padding" style="background-color: var(--color-white);">
+    <div class="container">
+      <h2 class="section-title reveal"><span>TIMELESS QUALITY</span>Why Joint Wood House</h2>
+      <div class="why-choose-grid" style="text-align: center; margin-top: var(--spacing-lg);">
+        <div class="reveal" style="padding: var(--spacing-sm); display: flex; flex-direction: column; align-items: center;">
+          <div style="font-size: 2.2rem; color: var(--color-wood); margin-bottom: var(--spacing-xs);"><i class="fas fa-tree"></i></div>
+          <h3 style="font-size: 1.15rem; font-family: var(--font-sans); font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Premium Wood</h3>
+          <p style="font-size: 0.85rem; color: var(--color-gray); line-height: 1.5;">Handselected, sustainably sourced walnut and white oak timber.</p>
+        </div>
+        <div class="reveal" style="padding: var(--spacing-sm); display: flex; flex-direction: column; align-items: center;">
+          <div style="font-size: 2.2rem; color: var(--color-wood); margin-bottom: var(--spacing-xs);"><i class="fas fa-drafting-compass"></i></div>
+          <h3 style="font-size: 1.15rem; font-family: var(--font-sans); font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Custom Designs</h3>
+          <p style="font-size: 0.85rem; color: var(--color-gray); line-height: 1.5;">Timeless bespoke proportions tailored to fit modern interior layouts.</p>
+        </div>
+        <div class="reveal" style="padding: var(--spacing-sm); display: flex; flex-direction: column; align-items: center;">
+          <div style="font-size: 2.2rem; color: var(--color-wood); margin-bottom: var(--spacing-xs);"><i class="fas fa-shipping-fast"></i></div>
+          <h3 style="font-size: 1.15rem; font-family: var(--font-sans); font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Fast Delivery</h3>
+          <p style="font-size: 0.85rem; color: var(--color-gray); line-height: 1.5;">Insured delivery and white-glove setup at your doorstep.</p>
+        </div>
+        <div class="reveal" style="padding: var(--spacing-sm); display: flex; flex-direction: column; align-items: center;">
+          <div style="font-size: 2.2rem; color: var(--color-wood); margin-bottom: var(--spacing-xs);"><i class="fas fa-shield-alt"></i></div>
+          <h3 style="font-size: 1.15rem; font-family: var(--font-sans); font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Secure Checkout</h3>
+          <p style="font-size: 0.85rem; color: var(--color-gray); line-height: 1.5;">Fully encrypted payment gateways and flexible installment plans.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter-section section-padding" style="background-color: var(--color-light-gray); border-top: 1px solid var(--color-border-light); text-align: center;">
+    <div class="container reveal" style="max-width: 600px;">
+      <span style="font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 4px; color: var(--color-wood); font-weight: 600; display: block; margin-bottom: 8px;">Joint The Club</span>
+      <h2 style="font-size: 2.5rem; margin-bottom: var(--spacing-xs);">Subscribe To Our Newsletter</h2>
+      <p style="font-family: var(--font-serif); font-style: italic; color: var(--color-gray); margin-bottom: var(--spacing-md); line-height: 1.5;">Sign up to receive private invitations to new collection releases and catalog launches.</p>
+      
+      <form class="newsletter-form" onsubmit="event.preventDefault(); Toast.show('Successfully subscribed! Welcome to Joint Wood House.', 'success'); this.reset();" style="max-width: 500px; margin: 0 auto; display: flex; border: 1px solid var(--color-border-light); border-radius: var(--radius-sm); overflow: hidden;">
+        <input type="email" placeholder="Your Email Address" class="form-control" style="background-color: var(--color-white); border: none; padding: 14px; flex-grow: 1;" required>
+        <button type="submit" class="btn btn-primary" style="padding: 0 24px; border: none; border-radius: 0;">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-columns">
+        
+        <!-- About Col -->
+        <div class="footer-about">
+          <img src="assets/images/joint-wood-house-logo.jpg" alt="Wood House Furniture Logo" class="footer-logo">
+          <p>Joint Wood House builds luxury wooden furniture for contemporary interiors. Designed for longevity and refined taste.</p>
+          <p><i class="fas fa-map-marker-alt" style="margin-right: 8px; color: var(--color-wood);"></i> 102 Showroom Ave, Design District</p>
+          <p><i class="fas fa-phone-alt" style="margin-right: 8px; color: var(--color-wood);"></i> +1 (800) WOOD-HOUSE</p>
+        </div>
+        
+        <!-- Quick links -->
+        <div>
+          <h4>Shop Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">Browse Shop</a></li>
+            <li><a href="shop.html?filter=new">New Arrivals</a></li>
+            <li><a href="shop.html?filter=featured">Best Sellers</a></li>
+            <li><a href="wishlist.html">My Wishlist</a></li>
+          </ul>
+        </div>
+
+        <!-- Info links -->
+        <div>
+          <h4>Support &amp; Policies</h4>
+          <ul class="footer-links">
+            <li><a href="orders.html">Track Order</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="index.html#categories">Showroom Locations</a></li>
+            <li><a href="#" onclick="event.preventDefault(); Toast.show('Wood warrants are valid for 5 to 10 years depending on models.', 'info');">Warranty Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Social & hours -->
+        <div>
+          <h4>Working Hours</h4>
+          <p style="opacity: 0.7; font-size: 0.85rem; margin-bottom: var(--spacing-sm);">Monday - Friday: 10:00 AM - 8:00 PM<br>Saturday - Sunday: 11:00 AM - 6:00 PM</p>
+          <div class="footer-socials" style="margin-top: 12px;">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Joint Wood House Furniture. All rights reserved.</div>
+        <div style="display: flex; gap: var(--spacing-sm);">
+          <a href="#" onclick="event.preventDefault(); Toast.show('Language option English is active.', 'info');">English</a>
+          <span>|</span>
+          <a href="#" onclick="event.preventDefault(); Toast.show('Arabic version layout pre-configured.', 'info');">العربية (RTL)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript modules -->
+  <script src="assets/js/data.js?v=cartfix2"></script>
+  <script src="assets/js/app.js?v=cartfix2"></script>
+  <script src="assets/js/products.js?v=cartfix2"></script>
+  
+  <!-- Index Page populator script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Pull and filter products
+      const featured = PRODUCTS_DATA.filter(p => p.isFeatured).slice(0, 4);
+      const newArrivals = PRODUCTS_DATA.filter(p => p.isNewArrival).slice(0, 4);
+      const bestSellers = PRODUCTS_DATA.filter(p => p.isBestSeller).slice(0, 4);
+
+      // Render grids
+      renderProductGrid(featured, '#featuredGrid');
+      renderProductGrid(newArrivals, '#newArrivalsGrid');
+      renderProductGrid(bestSellers, '#bestSellersGrid');
+      
+      // Override active header link
+      document.querySelectorAll('.main-navigation li').forEach(li => li.classList.remove('active'));
+      document.querySelector('.main-navigation li:nth-child(1)').classList.add('active');
+    });
+  </script>
+</body>
+</html>

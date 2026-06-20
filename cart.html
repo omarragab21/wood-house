@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | Joint Wood House Furniture</title>
+  <meta name="description" content="Review your cart items, apply discount promo codes, and proceed to our secure luxury checkout.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Cart Specific layouts */
+    .cart-page-layout {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr;
+      gap: var(--spacing-lg);
+      align-items: start;
+    }
+
+    .cart-summary-panel {
+      background-color: var(--color-light-gray);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      position: sticky;
+      top: 110px;
+    }
+  </style>
+</head>
+<body style="padding-top: var(--header-height);">
+
+  <!-- Site Header -->
+  <header class="site-header light-bg">
+    <div class="container">
+      <a href="index.html" class="site-logo">
+        <img src="assets/images/joint-wood-house-logo.jpg" alt="Wood House Furniture Logo">
+      </a>
+      
+      <!-- Main Navigation -->
+      <nav class="main-navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="shop.html?category=Sofas">Categories</a></li>
+          <li><a href="shop.html?filter=new">New Arrivals</a></li>
+          <li><a href="shop.html?filter=featured">Best Sellers</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header actions -->
+      <div class="header-actions">
+        <a href="#" class="header-action-btn search-toggle-btn" title="Search">
+          <i class="fas fa-search" style="color: #121212;"></i>
+        </a>
+        <a href="wishlist.html" class="header-action-btn" title="Wishlist">
+          <i class="far fa-heart" style="color: #121212;"></i>
+          <span class="badge-count wishlist-count" style="display: none;">0</span>
+        </a>
+        <a href="cart.html" class="header-action-btn" title="Shopping Cart">
+          <i class="fas fa-shopping-bag" style="color: #121212;"></i>
+          <span class="badge-count cart-count" style="display: none;">0</span>
+        </a>
+        <button class="mobile-nav-toggle header-action-btn" style="color: #121212;">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cart Overview Section -->
+  <main class="cart-page section-padding" style="padding-top: var(--spacing-md);">
+    <div class="container">
+      
+      <!-- Breadcrumbs -->
+      <nav class="breadcrumbs">
+        <a href="index.html">Home</a><span>/</span>Shopping Cart
+      </nav>
+
+      <h1 style="font-size: 2.8rem; margin-bottom: var(--spacing-md); letter-spacing: 0.5px;">Shopping Cart</h1>
+
+      <!-- Empty State Container -->
+      <div class="cart-empty-state text-center" style="display: none; padding: var(--spacing-xl) 0;">
+        <div style="font-size: 3.5rem; color: var(--color-gray); margin-bottom: var(--spacing-sm);"><i class="fas fa-shopping-bag"></i></div>
+        <h2 style="font-family: var(--font-sans); font-size: 1.8rem; margin-bottom: 8px;">Your Shopping Cart Is Empty</h2>
+        <p style="color: var(--color-gray); margin-bottom: var(--spacing-md);">Add some premium wood furniture items to get started.</p>
+        <a href="shop.html" class="btn btn-primary">Return To Shop</a>
+      </div>
+
+      <!-- Active Cart layout -->
+      <div class="cart-page-layout" style="display: none;">
+        
+        <!-- Left: Line items table -->
+        <div class="cart-table-wrapper reveal">
+          <table class="shop_table shop_table_responsive">
+            <thead>
+              <tr>
+                <th class="product-thumbnail">Product</th>
+                <th class="product-name">Name</th>
+                <th class="product-price">Price</th>
+                <th class="product-quantity">Quantity</th>
+                <th class="product-subtotal">Subtotal</th>
+                <th class="product-remove">&nbsp;</th>
+              </tr>
+            </thead>
+            <tbody class="cart-table-body">
+              <!-- Rendered Dynamically via cart.js -->
+            </tbody>
+          </table>
+
+          <!-- Coupon Input Form -->
+          <div style="display: flex; gap: 12px; margin-top: var(--spacing-md); flex-wrap: wrap;">
+            <input type="text" placeholder="Coupon Code (e.g. WOOD10)" class="form-control promo-code-input" style="max-width: 250px;" />
+            <button class="btn btn-secondary promo-code-submit-btn">Apply Coupon</button>
+            <div class="active-promo-badge-wrapper" style="width: 100%;">
+              <!-- Injected Badge -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Totals summary panel -->
+        <div class="cart-summary-panel reveal">
+          <h3 style="font-family: var(--font-sans); text-transform: uppercase; font-size: 0.95rem; letter-spacing: 2px; border-bottom: 1px solid var(--color-border-light); padding-bottom: 12px; margin-bottom: 16px;">Cart Totals</h3>
+          
+          <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem;">
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--color-gray);">Subtotal</span>
+              <span class="summary-subtotal-val" style="font-weight: 500;">$0</span>
+            </div>
+            
+            <div class="summary-discount-row" style="display: none; justify-content: space-between; color: var(--color-error);">
+              <span>Promo Discount</span>
+              <span class="summary-discount-val">-$0</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--color-gray);">Delivery Fee</span>
+              <span class="summary-delivery-val">$50</span>
+            </div>
+
+            <div style="border-top: 1px solid var(--color-border-light); padding-top: 16px; margin-top: 8px; display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700;">
+              <span>Grand Total</span>
+              <span class="summary-total-val" style="color: var(--color-wood);">$0</span>
+            </div>
+          </div>
+
+          <a href="checkout.html" class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-md); text-align: center;">
+            Proceed to Checkout
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-about">
+          <img src="assets/images/joint-wood-house-logo.jpg" alt="Wood House Furniture Logo" class="footer-logo">
+          <p>Joint Wood House builds luxury wooden furniture for contemporary interiors. Designed for longevity and refined taste.</p>
+          <p><i class="fas fa-map-marker-alt" style="margin-right: 8px; color: var(--color-wood);"></i> 102 Showroom Ave, Design District</p>
+          <p><i class="fas fa-phone-alt" style="margin-right: 8px; color: var(--color-wood);"></i> +1 (800) WOOD-HOUSE</p>
+        </div>
+        <div>
+          <h4>Shop Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">Browse Shop</a></li>
+            <li><a href="shop.html?filter=new">New Arrivals</a></li>
+            <li><a href="shop.html?filter=featured">Best Sellers</a></li>
+            <li><a href="wishlist.html">My Wishlist</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support &amp; Policies</h4>
+          <ul class="footer-links">
+            <li><a href="orders.html">Track Order</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="index.html#categories">Showroom Locations</a></li>
+            <li><a href="#" onclick="event.preventDefault(); Toast.show('Wood warrants are valid for 5 to 10 years depending on models.', 'info');">Warranty Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Working Hours</h4>
+          <p style="opacity: 0.7; font-size: 0.85rem; margin-bottom: var(--spacing-sm);">Monday - Friday: 10:00 AM - 8:00 PM<br>Saturday - Sunday: 11:00 AM - 6:00 PM</p>
+          <div class="footer-socials" style="margin-top: 12px;">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Joint Wood House Furniture. All rights reserved.</div>
+        <div style="display: flex; gap: var(--spacing-sm);">
+          <a href="#" onclick="event.preventDefault(); Toast.show('Language option English is active.', 'info');">English</a>
+          <span>|</span>
+          <a href="#" onclick="event.preventDefault(); Toast.show('Arabic version layout pre-configured.', 'info');">العربية (RTL)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript modules -->
+  <script src="assets/js/data.js?v=cartfix2"></script>
+  <script src="assets/js/app.js?v=cartfix2"></script>
+  <script src="assets/js/cart.js?v=cartfix2"></script>
+</body>
+</html>

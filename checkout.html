@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Joint Wood House Furniture</title>
+  <meta name="description" content="Secure premium checkout. Choose your shipping address, delivery options and payment preference.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Checkout specific styles */
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr;
+      gap: var(--spacing-lg);
+      align-items: start;
+    }
+
+    .checkout-steps-nav {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--color-border-light);
+      padding-bottom: var(--spacing-sm);
+      margin-bottom: var(--spacing-md);
+      gap: 12px;
+    }
+
+    .checkout-step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-gray);
+      font-weight: 500;
+      position: relative;
+    }
+
+    .checkout-step-indicator span {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--color-border-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .checkout-step-indicator.active {
+      color: var(--color-black);
+      font-weight: 700;
+    }
+
+    .checkout-step-indicator.active span {
+      border-color: var(--color-wood);
+      background-color: var(--color-black);
+      color: var(--color-white);
+    }
+
+    .checkout-step-indicator.completed {
+      color: var(--color-success);
+    }
+
+    .checkout-step-indicator.completed span {
+      border-color: var(--color-success);
+      background-color: var(--color-success);
+      color: var(--color-white);
+    }
+
+    .checkout-step-panel {
+      display: none;
+    }
+
+    .checkout-step-panel.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .checkout-summary-panel {
+      background-color: var(--color-light-gray);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      position: sticky;
+      top: 110px;
+    }
+
+    .shipping-method-box,
+    .payment-method-box {
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .shipping-method-box:hover,
+    .payment-method-box:hover {
+      border-color: var(--color-wood);
+    }
+
+    .shipping-method-box input[type="radio"],
+    .payment-method-box input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--color-wood);
+    }
+
+    .review-section {
+      margin-bottom: var(--spacing-sm);
+      border-bottom: 1px solid var(--color-border-light);
+      padding-bottom: var(--spacing-xs);
+    }
+
+    .review-section h4 {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-gray);
+      margin-bottom: 6px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body style="padding-top: var(--header-height);">
+
+  <!-- Site Header -->
+  <header class="site-header light-bg">
+    <div class="container">
+      <a href="index.html" class="site-logo">
+        <img src="assets/images/joint-wood-house-logo.jpg" alt="Wood House Furniture Logo">
+      </a>
+      
+      <!-- Main Navigation -->
+      <nav class="main-navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="shop.html?category=Sofas">Categories</a></li>
+          <li><a href="shop.html?filter=new">New Arrivals</a></li>
+          <li><a href="shop.html?filter=featured">Best Sellers</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header actions -->
+      <div class="header-actions">
+        <a href="#" class="header-action-btn search-toggle-btn" title="Search">
+          <i class="fas fa-search" style="color: #121212;"></i>
+        </a>
+        <a href="wishlist.html" class="header-action-btn" title="Wishlist">
+          <i class="far fa-heart" style="color: #121212;"></i>
+          <span class="badge-count wishlist-count" style="display: none;">0</span>
+        </a>
+        <a href="cart.html" class="header-action-btn" title="Shopping Cart">
+          <i class="fas fa-shopping-bag" style="color: #121212;"></i>
+          <span class="badge-count cart-count" style="display: none;">0</span>
+        </a>
+        <button class="mobile-nav-toggle header-action-btn" style="color: #121212;">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Checkout Section -->
+  <main class="checkout-page section-padding" style="padding-top: var(--spacing-md);">
+    <div class="container">
+      
+      <!-- Breadcrumbs -->
+      <nav class="breadcrumbs">
+        <a href="index.html">Home</a><span>/</span><a href="cart.html">Cart</a><span>/</span>Checkout
+      </nav>
+
+      <h1 style="font-size: 2.8rem; margin-bottom: var(--spacing-md); letter-spacing: 0.5px;">Checkout</h1>
+
+      <!-- Checkout Split Grid -->
+      <div class="checkout-page-layout checkout-layout">
+        
+        <!-- Left: Steps Forms container -->
+        <div class="checkout-form-container reveal">
+          
+          <!-- Steps indicators bar -->
+          <div class="checkout-steps-nav">
+            <div class="checkout-step-indicator active" id="stepInd1"><span>1</span> Address</div>
+            <div class="checkout-step-indicator" id="stepInd2"><span>2</span> Shipping</div>
+            <div class="checkout-step-indicator" id="stepInd3"><span>3</span> Payment</div>
+            <div class="checkout-step-indicator" id="stepInd4"><span>4</span> Review</div>
+          </div>
+
+          <!-- Form inputs panels -->
+          <form class="checkout-form" onsubmit="event.preventDefault();">
+            
+            <!-- Step 1: Address Panel -->
+            <div class="checkout-step-panel active" id="stepPanel1">
+              <h2 style="font-family: var(--font-sans); font-size: 1.5rem; margin-bottom: var(--spacing-sm); font-weight: 500;">Shipping Address</h2>
+              
+              <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" class="form-control" placeholder="John Doe" required />
+              </div>
+              
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 000-0000" required />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="city">City *</label>
+                  <input type="text" id="city" class="form-control" placeholder="New York" required />
+                </div>
+                <div class="form-group">
+                  <label for="area">Area / District *</label>
+                  <input type="text" id="area" class="form-control" placeholder="Manhattan" required />
+                </div>
+              </div>
+
+              <div class="address-fields-row">
+                <div class="form-group">
+                  <label for="street">Street Name *</label>
+                  <input type="text" id="street" class="form-control" placeholder="Fifth Ave" required />
+                </div>
+                <div class="form-group">
+                  <label for="buildingNumber">Building No. *</label>
+                  <input type="text" id="buildingNumber" class="form-control" placeholder="725" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="notes">Delivery Instructions / Notes</label>
+                <textarea id="notes" class="form-control" placeholder="Special directions for gate access or shipping preference..." rows="3" style="resize: none;"></textarea>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; margin-top: var(--spacing-sm);">
+                <button type="button" class="btn btn-primary step-next-btn">Continue To Shipping</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Delivery Method Panel -->
+            <div class="checkout-step-panel" id="stepPanel2">
+              <h2 style="font-family: var(--font-sans); font-size: 1.5rem; margin-bottom: var(--spacing-sm); font-weight: 500;">Delivery Method</h2>
+              
+              <label class="shipping-method-box">
+                <input type="radio" name="delivery_method" value="standard" checked />
+                <div style="flex-grow: 1;">
+                  <div style="font-weight: 600;">Standard Ground Delivery</div>
+                  <div style="font-size: 0.8rem; color: var(--color-gray);">Arrives in 3 to 5 business days</div>
+                </div>
+                <div style="font-weight: 700;">$50</div>
+              </label>
+
+              <label class="shipping-method-box">
+                <input type="radio" name="delivery_method" value="fast" />
+                <div style="flex-grow: 1;">
+                  <div style="font-weight: 600;">Express Courier Delivery</div>
+                  <div style="font-size: 0.8rem; color: var(--color-gray);">Arrives in 1 to 2 business days</div>
+                </div>
+                <div style="font-weight: 700;">$100</div>
+              </label>
+
+              <label class="shipping-method-box">
+                <input type="radio" name="delivery_method" value="free" />
+                <div style="flex-grow: 1;">
+                  <div style="font-weight: 600;">Free Shipping Service</div>
+                  <div style="font-size: 0.8rem; color: var(--color-gray);">Arrives in 5 to 7 business days. Only valid if subtotal exceeds $1500 or free shipping coupon is applied.</div>
+                </div>
+                <div style="font-weight: 700; color: var(--color-success);">Free</div>
+              </label>
+
+              <div style="display: flex; justify-content: space-between; margin-top: var(--spacing-sm);">
+                <button type="button" class="btn btn-secondary step-prev-btn">Back</button>
+                <button type="button" class="btn btn-primary step-next-btn">Continue To Payment</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Payment Method Panel -->
+            <div class="checkout-step-panel" id="stepPanel3">
+              <h2 style="font-family: var(--font-sans); font-size: 1.5rem; margin-bottom: var(--spacing-sm); font-weight: 500;">Payment Method</h2>
+              
+              <label class="payment-method-box">
+                <input type="radio" name="payment_method" value="cod" checked />
+                <i class="fas fa-money-bill-wave" style="font-size: 1.5rem; color: var(--color-wood);"></i>
+                <div>
+                  <div style="font-weight: 600;">Cash on Delivery</div>
+                  <div style="font-size: 0.8rem; color: var(--color-gray);">Pay with cash upon delivery and home setup</div>
+                </div>
+              </label>
+
+              <label class="payment-method-box" style="opacity: 0.6; cursor: not-allowed;" onclick="Toast.show('Credit card payments are mock only. Please use Cash on Delivery for this demonstration.', 'info')">
+                <input type="radio" name="payment_method" value="card" disabled />
+                <i class="far fa-credit-card" style="font-size: 1.5rem; color: var(--color-gray);"></i>
+                <div>
+                  <div style="font-weight: 600;">Credit / Debit Card</div>
+                  <div style="font-size: 0.8rem; color: var(--color-gray);">Pay securely online using credit cards (Unavailable in demo)</div>
+                </div>
+              </label>
+
+              <label class="payment-method-box" style="opacity: 0.6; cursor: not-allowed;" onclick="Toast.show('Digital Wallet option is mock only. Please use Cash on Delivery for this demonstration.', 'info')">
+                <input type="radio" name="payment_method" value="wallet" disabled />
+                <i class="fab fa-apple-pay" style="font-size: 1.5rem; color: var(--color-gray);"></i>
+                <div>
+                  <div style="font-weight: 600;">Digital Mobile Wallet</div>
+                  <div style="font-size: 0.8rem; color: var(--color-gray);">Pay with Apple Pay, Google Pay, or local wallets (Unavailable in demo)</div>
+                </div>
+              </label>
+
+              <div style="display: flex; justify-content: space-between; margin-top: var(--spacing-sm);">
+                <button type="button" class="btn btn-secondary step-prev-btn">Back</button>
+                <button type="button" class="btn btn-primary step-next-btn">Review Order</button>
+              </div>
+            </div>
+
+            <!-- Step 4: Review Order Panel -->
+            <div class="checkout-step-panel" id="stepPanel4">
+              <h2 style="font-family: var(--font-sans); font-size: 1.5rem; margin-bottom: var(--spacing-sm); font-weight: 500;">Review &amp; Place Order</h2>
+              
+              <div class="review-section">
+                <h4>Shipping Address</h4>
+                <div style="font-weight: 600; font-size: 0.95rem;" id="reviewName">John Doe</div>
+                <div style="font-size: 0.9rem; color: var(--color-charcoal); margin-top: 4px;" id="reviewAddress">725, Fifth Ave St, Manhattan, New York</div>
+                <div style="font-size: 0.9rem; color: var(--color-charcoal);" id="reviewPhone">+1 (555) 000-0000</div>
+              </div>
+
+              <div class="review-section">
+                <h4>Delivery Method</h4>
+                <div style="font-size: 0.95rem; font-weight: 500;" id="reviewShipping">Standard Ground Delivery</div>
+              </div>
+
+              <div class="review-section" style="border: none; padding-bottom: 0;">
+                <h4>Payment Preference</h4>
+                <div style="font-size: 0.95rem; font-weight: 500;" id="reviewPayment">Cash on Delivery</div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; margin-top: var(--spacing-sm); border-top: 1px solid var(--color-border-light); padding-top: var(--spacing-sm);">
+                <button type="button" class="btn btn-secondary step-prev-btn">Back</button>
+                <button type="button" class="btn btn-wood place-order-btn">Place Order</button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Right: Invoice Totals Summary sidebar (WOOCOMMERCE READY) -->
+        <div class="checkout-summary-panel order-summary reveal">
+          <h3 style="font-family: var(--font-sans); text-transform: uppercase; font-size: 0.95rem; letter-spacing: 2px; border-bottom: 1px solid var(--color-border-light); padding-bottom: 12px; margin-bottom: 16px;">Order Invoice</h3>
+          
+          <div class="checkout-summary-items-list" style="margin-bottom: 16px; max-height: 200px; overflow-y: auto;">
+            <!-- Injected dynamically -->
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; border-top: 1px solid var(--color-border-light); padding-top: 12px;">
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--color-gray);">Subtotal</span>
+              <span class="checkout-summary-subtotal-val" style="font-weight: 500;">$0</span>
+            </div>
+            
+            <div class="checkout-summary-discount-row" style="display: none; justify-content: space-between; color: var(--color-error);">
+              <span>Promo Discount</span>
+              <span class="checkout-summary-discount-val">-$0</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--color-gray);">Shipping Fee</span>
+              <span class="checkout-summary-delivery-val">$50</span>
+            </div>
+
+            <div style="border-top: 1px solid var(--color-border-light); padding-top: 16px; margin-top: 8px; display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700;">
+              <span>Grand Total</span>
+              <span class="checkout-summary-total-val" style="color: var(--color-wood);">$0</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-about">
+          <img src="assets/images/joint-wood-house-logo.jpg" alt="Wood House Furniture Logo" class="footer-logo">
+          <p>Joint Wood House builds luxury wooden furniture for contemporary interiors. Designed for longevity and refined taste.</p>
+          <p><i class="fas fa-map-marker-alt" style="margin-right: 8px; color: var(--color-wood);"></i> 102 Showroom Ave, Design District</p>
+          <p><i class="fas fa-phone-alt" style="margin-right: 8px; color: var(--color-wood);"></i> +1 (800) WOOD-HOUSE</p>
+        </div>
+        <div>
+          <h4>Shop Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">Browse Shop</a></li>
+            <li><a href="shop.html?filter=new">New Arrivals</a></li>
+            <li><a href="shop.html?filter=featured">Best Sellers</a></li>
+            <li><a href="wishlist.html">My Wishlist</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support &amp; Policies</h4>
+          <ul class="footer-links">
+            <li><a href="orders.html">Track Order</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="index.html#categories">Showroom Locations</a></li>
+            <li><a href="#" onclick="event.preventDefault(); Toast.show('Wood warrants are valid for 5 to 10 years depending on models.', 'info');">Warranty Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Working Hours</h4>
+          <p style="opacity: 0.7; font-size: 0.85rem; margin-bottom: var(--spacing-sm);">Monday - Friday: 10:00 AM - 8:00 PM<br>Saturday - Sunday: 11:00 AM - 6:00 PM</p>
+          <div class="footer-socials" style="margin-top: 12px;">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Joint Wood House Furniture. All rights reserved.</div>
+        <div style="display: flex; gap: var(--spacing-sm);">
+          <a href="#" onclick="event.preventDefault(); Toast.show('Language option English is active.', 'info');">English</a>
+          <span>|</span>
+          <a href="#" onclick="event.preventDefault(); Toast.show('Arabic version layout pre-configured.', 'info');">العربية (RTL)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript modules -->
+  <script src="assets/js/data.js?v=cartfix2"></script>
+  <script src="assets/js/app.js?v=cartfix2"></script>
+  <script src="assets/js/checkout.js?v=cartfix2"></script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Joint Wood House Furniture</title>
+  <meta name="description" content="Detailed furniture specifications, pricing, materials, warranty and shipping timelines.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Specific Page layout styles */
+    .single-product-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-md);
+      align-items: start;
+    }
+
+    .product-gallery {
+      position: sticky;
+      top: 110px;
+    }
+
+    .product-main-preview {
+      background-color: var(--color-light-gray);
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-md);
+      position: relative;
+    }
+
+    .product-main-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-main-preview:hover img {
+      transform: scale(1.1); /* Zoom effect */
+    }
+
+    .product-gallery-thumbnails {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .product-thumb-btn {
+      width: 70px;
+      height: 70px;
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: none;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: var(--transition-fast);
+    }
+
+    .product-thumb-btn.active,
+    .product-thumb-btn:hover {
+      border-color: var(--color-wood);
+      opacity: 1;
+    }
+
+    .product-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .single-product-summary {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+    }
+  </style>
+</head>
+<body style="padding-top: var(--header-height);">
+
+  <!-- Site Header -->
+  <header class="site-header light-bg">
+    <div class="container">
+      <a href="index.html" class="site-logo">
+        <img src="assets/images/joint-wood-house-logo.jpg" alt="Wood House Furniture Logo">
+      </a>
+      
+      <!-- Main Navigation -->
+      <nav class="main-navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="active"><a href="shop.html">Shop</a></li>
+          <li><a href="shop.html?category=Sofas">Categories</a></li>
+          <li><a href="shop.html?filter=new">New Arrivals</a></li>
+          <li><a href="shop.html?filter=featured">Best Sellers</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header actions -->
+      <div class="header-actions">
+        <a href="#" class="header-action-btn search-toggle-btn" title="Search">
+          <i class="fas fa-search" style="color: #121212;"></i>
+        </a>
+        <a href="wishlist.html" class="header-action-btn" title="Wishlist">
+          <i class="far fa-heart" style="color: #121212;"></i>
+          <span class="badge-count wishlist-count" style="display: none;">0</span>
+        </a>
+        <a href="cart.html" class="header-action-btn" title="Shopping Cart">
+          <i class="fas fa-shopping-bag" style="color: #121212;"></i>
+          <span class="badge-count cart-count" style="display: none;">0</span>
+        </a>
+        <button class="mobile-nav-toggle header-action-btn" style="color: #121212;">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Product Details Section -->
+  <main class="single-product section-padding" style="padding-top: var(--spacing-md);">
+    <div class="container">
+      
+      <!-- Breadcrumb -->
+      <nav class="breadcrumbs">
+        <a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span id="breadcrumbActiveName">Product Details</span>
+      </nav>
+
+      <!-- Main product details grid -->
+      <div class="single-product-layout">
+        
+        <!-- Left: Image Gallery -->
+        <div class="product-gallery reveal">
+          <div class="product-main-preview">
+            <img id="mainPreviewImg" src="" alt="Main Product Preview" onerror="this.src='assets/images/product_walnut_chair.png'">
+          </div>
+          <div class="product-gallery-thumbnails" id="galleryThumbnailsContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Right: Summary Details -->
+        <div class="single-product-summary reveal" style="padding-left: var(--spacing-sm);">
+          <div id="productCategory" style="font-size: 0.75rem; text-transform: uppercase; color: var(--color-gray); letter-spacing: 2px;">Category</div>
+          <h1 id="productName" style="font-size: 2.6rem; letter-spacing: 0.5px;">Product Name</h1>
+          
+          <!-- Rating -->
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="star-rating" id="productStars">
+              <!-- Stars injected -->
+            </div>
+            <span style="font-size: 0.8rem; color: var(--color-gray)" id="productReviews">ReviewsCount</span>
+          </div>
+
+          <!-- Price row -->
+          <div style="font-size: 1.8rem; font-weight: 600; margin: var(--spacing-xs) 0;" id="productPriceRow">
+            <!-- Price injected -->
+          </div>
+
+          <!-- Description -->
+          <p id="productDescription" style="font-size: 0.95rem; color: var(--color-charcoal); line-height: 1.6; margin-bottom: var(--spacing-sm);">Description text...</p>
+
+          <!-- Specifications Table -->
+          <div style="margin-bottom: var(--spacing-md);">
+            <h4 style="font-family: var(--font-sans); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; color: var(--color-black); border-bottom: 1px solid var(--color-border-light); padding-bottom: 8px; margin-bottom: 8px;">Specifications</h4>
+            <table class="specs-table">
+              <tbody>
+                <tr><td>Material</td><td id="specMaterial">Walnut</td></tr>
+                <tr><td>Dimensions</td><td id="specDimensions">82 x 85 x 78 cm</td></tr>
+                <tr><td>Color</td><td id="specColor">Brown</td></tr>
+                <tr><td>Weight</td><td id="specWeight">24 kg</td></tr>
+                <tr><td>Warranty</td><td id="specWarranty">5 Years</td></tr>
+                <tr><td>Delivery Time</td><td id="specDelivery">Fast Delivery</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Add to Cart Controls -->
+          <div style="display: flex; gap: var(--spacing-sm); align-items: center; flex-wrap: wrap;">
+            <div class="quantity-selector">
+              <button class="quantity-btn detail-qty-minus">-</button>
+              <input type="text" class="quantity-input detail-qty-val" value="1" readonly />
+              <button class="quantity-btn detail-qty-plus">+</button>
+            </div>
+            
+            <button class="btn btn-primary add-to-cart-action-btn" style="flex-grow: 1;">Add To Cart</button>
+            <button class="btn btn-wood buy-now-action-btn" style="flex-grow: 1;">Buy Now</button>
+            <button class="btn btn-secondary wishlist-action-btn" style="width: 50px; height: 50px; padding: 0;" title="Save To Wishlist">
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Related Products Section -->
+      <section class="related-products-section section-padding" style="border-top: 1px solid var(--color-border-light); margin-top: var(--spacing-xl);">
+        <h2 class="section-title reveal"><span>Pairs Beautifully With</span>Related Products</h2>
+        <div class="product-grid" id="relatedProductsGrid">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-about">
+          <img src="assets/images/joint-wood-house-logo.jpg" alt="Wood House Furniture Logo" class="footer-logo">
+          <p>Joint Wood House builds luxury wooden furniture for contemporary interiors. Designed for longevity and refined taste.</p>
+          <p><i class="fas fa-map-marker-alt" style="margin-right: 8px; color: var(--color-wood);"></i> 102 Showroom Ave, Design District</p>
+          <p><i class="fas fa-phone-alt" style="margin-right: 8px; color: var(--color-wood);"></i> +1 (800) WOOD-HOUSE</p>
+        </div>
+        <div>
+          <h4>Shop Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">Browse Shop</a></li>
+            <li><a href="shop.html?filter=new">New Arrivals</a></li>
+            <li><a href="shop.html?filter=featured">Best Sellers</a></li>
+            <li><a href="wishlist.html">My Wishlist</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support &amp; Policies</h4>
+          <ul class="footer-links">
+            <li><a href="orders.html">Track Order</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="index.html#categories">Showroom Locations</a></li>
+            <li><a href="#" onclick="event.preventDefault(); Toast.show('Wood warrants are valid for 5 to 10 years depending on models.', 'info');">Warranty Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Working Hours</h4>
+          <p style="opacity: 0.7; font-size: 0.85rem; margin-bottom: var(--spacing-sm);">Monday - Friday: 10:00 AM - 8:00 PM<br>Saturday - Sunday: 11:00 AM - 6:00 PM</p>
+          <div class="footer-socials" style="margin-top: 12px;">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Joint Wood House Furniture. All rights reserved.</div>
+        <div style="display: flex; gap: var(--spacing-sm);">
+          <a href="#" onclick="event.preventDefault(); Toast.show('Language option English is active.', 'info');">English</a>
+          <span>|</span>
+          <a href="#" onclick="event.preventDefault(); Toast.show('Arabic version layout pre-configured.', 'info');">العربية (RTL)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript modules -->
+  <script src="assets/js/data.js?v=cartfix2"></script>
+  <script src="assets/js/app.js?v=cartfix2"></script>
+  <script src="assets/js/products.js?v=cartfix2"></script>
+  
+  <!-- Product Page Controller Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Extract ?slug= parameter from URL
+      const params = new URLSearchParams(window.location.search);
+      let slug = params.get('slug');
+      
+      // Default fallback if no slug specified
+      if (!slug) {
+        slug = PRODUCTS_DATA[0].slug;
+      }
+
+      const product = PRODUCTS_DATA.find(p => p.slug === slug);
+      if (!product) {
+        window.location.href = 'shop.html';
+        return;
+      }
+
+      // 2. Populate Header Active Page
+      document.querySelectorAll('.main-navigation li').forEach(li => li.classList.remove('active'));
+      document.querySelector('.main-navigation li:nth-child(2)').classList.add('active');
+
+      // 3. Populate Page Contents
+      document.getElementById('breadcrumbActiveName').textContent = product.name;
+      document.getElementById('productCategory').textContent = product.category;
+      document.getElementById('productName').textContent = product.name;
+      document.getElementById('productDescription').textContent = product.description;
+      
+      // Spec values
+      document.getElementById('specMaterial').textContent = product.material;
+      document.getElementById('specDimensions').textContent = `${product.width}W x ${product.depth}D x ${product.height}H cm`;
+      document.getElementById('specColor').textContent = product.color;
+      document.getElementById('specWeight').textContent = `${product.weight} kg`;
+      document.getElementById('specWarranty').textContent = product.warranty;
+      document.getElementById('specDelivery').textContent = product.availability === 'In Stock' ? '24h Fast Delivery' : product.deliveryTime;
+
+      // Price Row
+      const isDiscounted = product.oldPrice > product.price;
+      const priceRow = document.getElementById('productPriceRow');
+      if (isDiscounted) {
+        priceRow.innerHTML = `<span class="price-old" style="margin-right: 12px;">$${product.oldPrice}</span> <span class="price-current" style="color: var(--color-wood)">$${product.price}</span>`;
+      } else {
+        priceRow.innerHTML = `<span class="price-current" style="color: var(--color-black)">$${product.price}</span>`;
+      }
+
+      // Stars
+      const starsContainer = document.getElementById('productStars');
+      const filled = Math.floor(product.rating);
+      const half = product.rating % 1 >= 0.5;
+      let starsHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        if (i <= filled) starsHTML += '<i class="fas fa-star"></i>';
+        else if (i === filled + 1 && half) starsHTML += '<i class="fas fa-star-half-alt"></i>';
+        else starsHTML += '<i class="far fa-star"></i>';
+      }
+      starsContainer.innerHTML = starsHTML;
+      document.getElementById('productReviews').textContent = `(${product.reviewsCount} customer reviews)`;
+
+      // Image Gallery
+      const mainImg = document.getElementById('mainPreviewImg');
+      mainImg.src = product.images[0];
+      mainImg.alt = product.name;
+
+      const thumbContainer = document.getElementById('galleryThumbnailsContainer');
+      thumbContainer.innerHTML = product.images.map((img, idx) => `
+        <button class="product-thumb-btn ${idx === 0 ? 'active' : ''}" data-src="${img}">
+          <img src="${img}" alt="${product.name} thumbnail" onerror="this.src='assets/images/product_walnut_chair.png'">
+        </button>
+      `).join('');
+
+      // Bind thumbnail clicks
+      const thumbs = thumbContainer.querySelectorAll('.product-thumb-btn');
+      thumbs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          thumbs.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          mainImg.src = btn.getAttribute('data-src');
+        });
+      });
+
+      // 4. Quantities Selector Controls
+      const qtyInput = document.querySelector('.detail-qty-val');
+      const minusBtn = document.querySelector('.detail-qty-minus');
+      const plusBtn = document.querySelector('.detail-qty-plus');
+
+      minusBtn.addEventListener('click', () => {
+        let val = parseInt(qtyInput.value);
+        if (val > 1) qtyInput.value = val - 1;
+      });
+
+      plusBtn.addEventListener('click', () => {
+        let val = parseInt(qtyInput.value);
+        if (val < product.stockQuantity) qtyInput.value = val + 1;
+      });
+
+      // 5. Actions Linkages
+      const addBtn = document.querySelector('.add-to-cart-action-btn');
+      addBtn.addEventListener('click', () => {
+        addToCartGlobal(product.id, parseInt(qtyInput.value));
+      });
+
+      const buyBtn = document.querySelector('.buy-now-action-btn');
+      buyBtn.addEventListener('click', () => {
+        addToCartGlobal(product.id, parseInt(qtyInput.value));
+        window.location.href = 'cart.html';
+      });
+
+      const wishlistBtn = document.querySelector('.wishlist-action-btn');
+      // Set initial heart style
+      const checkWishlistState = () => {
+        const list = Storage.get('wishlist', []);
+        const exists = list.some(item => item.id === product.id);
+        if (exists) {
+          wishlistBtn.innerHTML = '<i class="fas fa-heart"></i>';
+          wishlistBtn.style.color = 'var(--color-error)';
+        } else {
+          wishlistBtn.innerHTML = '<i class="far fa-heart"></i>';
+          wishlistBtn.style.color = '';
+        }
+      };
+      checkWishlistState();
+
+      wishlistBtn.addEventListener('click', () => {
+        toggleWishlistGlobal(product.id, wishlistBtn);
+        // Map page layout class format
+        const list = Storage.get('wishlist', []);
+        const exists = list.some(item => item.id === product.id);
+        if (exists) {
+          wishlistBtn.innerHTML = '<i class="fas fa-heart"></i>';
+          wishlistBtn.style.color = 'var(--color-error)';
+        } else {
+          wishlistBtn.innerHTML = '<i class="far fa-heart"></i>';
+          wishlistBtn.style.color = '';
+        }
+      });
+
+      // 6. Populate Related Products Grid (exclude current, matching category)
+      const related = PRODUCTS_DATA.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+      // Fallback: load random products if category matches is empty
+      const finalRelated = related.length > 0 ? related : PRODUCTS_DATA.filter(p => p.id !== product.id).slice(0, 4);
+      
+      renderProductGrid(finalRelated, '#relatedProductsGrid');
+    });
+  </script>
+</body>
+</html>
